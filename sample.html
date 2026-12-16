@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ClearCheck sample report</title><style>body{font-family:ui-sans-serif,system-ui,Arial,sans-serif;max-width:900px;margin:36px auto;padding:0 20px;line-height:1.5}pre{white-space:pre-wrap;background:#f4f6f4;padding:20px;border-radius:10px;border:1px solid #d9e1dc}a{color:#145c4c}</style></head><body><p><a href="index.html">← ClearCheck</a></p><h1>Sample ClearCheck report</h1><p>This is a scan of a deliberately broken demo page (<a href="demo.html">open demo</a>). Real reports include the same structure plus manual keyboard/focus notes and re-scan.</p><pre># Quick accessibility scan — ClearCheck demo page (synthetic example)
+
+- Scanned (UTC): 2026-12-16T01:59:59.574178+00:00
+- HTTP status: 200
+- Page title: ClearCheck demo page
+- Viewport: desktop (1280×900)
+- DOM nodes: 31; images: 1; links: 4; resource transfer: 0 KiB
+
+**Automated WCAG A/AA violations found: 4** (11 affected elements in top nodes). Automated scans catch only part of accessibility; manual keyboard/screen-reader testing is still needed.
+
+## Prioritized findings
+
+### 1. SERIOUS — Elements must meet minimum color contrast ratio thresholds (`color-contrast`)
+Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds Reference: https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI
+- Target `.card &gt; p:nth-child(2)`: `&lt;p&gt;Save time with our simple workflow.&lt;/p&gt;`
+  - Fix any of the following:   Element has insufficient color contrast of 3.85 (foreground color: #777777, background color: #eeeeee, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1
+- Target `p:nth-child(3)`: `&lt;p&gt;&lt;a href=&quot;#features&quot;&gt;Features&lt;/a&gt; · &lt;a href=&quot;#pricing&quot;&gt;Pricing&lt;/a&gt; · &lt;a href=&quot;#support&quot;&gt;Support&lt;/a&gt;&lt;/p&gt;`
+  - Fix any of the following:   Element has insufficient color contrast of 3.85 (foreground color: #777777, background color: #eeeeee, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1
+- Target `a[href$=&quot;#features&quot;]`: `&lt;a href=&quot;#features&quot;&gt;Features&lt;/a&gt;`
+  - Fix any of the following:   Element has insufficient color contrast of 3.16 (foreground color: #7b8790, background color: #eeeeee, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1
+- Target `a[href$=&quot;#pricing&quot;]`: `&lt;a href=&quot;#pricing&quot;&gt;Pricing&lt;/a&gt;`
+  - Fix any of the following:   Element has insufficient color contrast of 3.16 (foreground color: #7b8790, background color: #eeeeee, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1
+- Target `a[href$=&quot;#support&quot;]`: `&lt;a href=&quot;#support&quot;&gt;Support&lt;/a&gt;`
+  - Fix any of the following:   Element has insufficient color contrast of 3.16 (foreground color: #7b8790, background color: #eeeeee, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1
+
+### 2. CRITICAL — Images must have alternative text (`image-alt`)
+Ensure &lt;img&gt; elements have alternative text or a role of none or presentation Reference: https://dequeuniversity.com/rules/axe/4.10/image-alt?application=axeAPI
+- Target `img`: `&lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;160&#x27; height=&#x27;60&#x27;%3E%3Crect width=&#x27;160&#x27; height=&#x27;60&#x27; fill=&#x27;%2399a&#x27;/%3E%3C/svg%3E&quot;&gt;`
+  - Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element has no title attribute   Element&#x27;
+
+### 3. SERIOUS — &lt;ul&gt; and &lt;ol&gt; must only directly contain &lt;li&gt;, &lt;script&gt; or &lt;template&gt; elements (`list`)
+Ensure that lists are structured correctly Reference: https://dequeuniversity.com/rules/axe/4.10/list?application=axeAPI
+- Target `ul`: `&lt;ul&gt;
+    &lt;div&gt;Fast setup&lt;/div&gt;
+    &lt;li&gt;Clear reporting&lt;/li&gt;
+  &lt;/ul&gt;`
+  - Fix all of the following:   List element has direct children that are not allowed: div
+
+### 4. CRITICAL — Zooming and scaling must not be disabled (`meta-viewport`)
+Ensure &lt;meta name=&quot;viewport&quot;&gt; does not disable text scaling and zooming Reference: https://dequeuniversity.com/rules/axe/4.10/meta-viewport?application=axeAPI
+- Target `meta[name=&quot;viewport&quot;]`: `&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, maximum-scale=1&quot;&gt;`
+  - Fix any of the following:   maximum-scale on &lt;meta&gt; tag disables zooming on mobile devices
+
+## Suggested next step
+
+Fix the items above in order of impact. If you want a hand, ClearCheck delivers a concise prioritized audit with exact code-level fixes and a re-scan after your changes.
+</pre></body></html>
